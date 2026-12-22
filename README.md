@@ -41,7 +41,7 @@ office computer. The network has no internet access and publishes no ports.
 
 ### Segmented design in Packet Tracer
 
-![Alia Lab segmented network design](docs/network/alia-lab-network-design.png)
+![Alia Lab segmented network design](docs/network/alia-lab-packet-tracer.png)
 
 After the fixes, the network is split into three zones: office, servers and
 management. `docs/network/alia-lab.pkt` models this design in Cisco Packet
