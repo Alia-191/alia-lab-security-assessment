@@ -39,6 +39,18 @@ Full report: see `report/` (findings, evidence and fixes).
 All scans run from `assessor` (10.10.10.5), which plays the part of an ordinary
 office computer. The network has no internet access and publishes no ports.
 
+### Segmented design in Packet Tracer
+
+![Alia Lab segmented network design](docs/network/alia-lab-network-design.png)
+
+After the fixes, the network is split into three zones: office, servers and
+management. `docs/network/alia-lab.pkt` models this design in Cisco Packet
+Tracer 9.0.1 with one router, one switch and three VLANs. In ping tests from
+`assessor`, all six servers answered before the access rules were added.
+Afterwards `db`, `cache`, `admin` and `monitor` were blocked, while `web` still
+answered. The model shows the design only. The weaknesses are tested in the
+Docker lab.
+
 ## Run it
 
 Needs Docker with Compose.
