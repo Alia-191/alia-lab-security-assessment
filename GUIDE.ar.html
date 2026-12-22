@@ -1,0 +1,163 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دليل تأمين شبكة Nilora</title><style>
+:root{--bg:#f7f9f9;--fg:#17262d;--mut:#51646d;--card:#fff;--line:#d5dfe2;--acc:#0f5c73;--code:#102a35;--codefg:#e4eff2;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f191e;--fg:#e2eaed;--mut:#9fb2ba;--card:#16242b;--line:#2b3d46;--acc:#6cc3db;--code:#0a1216}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.85 "Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+main{max-width:820px;margin:auto;padding:36px 20px 80px}h1{font-size:2rem;line-height:1.4;margin:0 0 8px}h2{font-size:1.45rem;margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:1.15rem;margin:0 0 6px}h3 span{color:var(--acc);margin-inline-end:6px}h4{margin:16px 0 4px;font-size:1rem}p{margin:8px 0}a{color:var(--acc)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:18px 0}
+code{font-family:Consolas,Menlo,monospace;font-size:.88em;unicode-bidi:isolate;overflow-wrap:anywhere;background:color-mix(in srgb,var(--acc) 12%,transparent);padding:1px 5px;border-radius:4px}
+div.c{position:relative;margin:8px 0}.c pre{background:var(--code);color:var(--codefg);padding:42px 14px 14px;border-radius:8px;overflow-x:auto;margin:0;line-height:1.6;text-align:left}.c pre code{background:none;padding:0;overflow-wrap:normal}
+.c button{position:absolute;top:8px;right:8px;font:inherit;font-size:.78rem;line-height:1.5;padding:1px 12px;border:1px solid #4d6a76;border-radius:6px;background:transparent;color:#d5e4e9;cursor:pointer}.c button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+summary{cursor:pointer;color:var(--acc);font-weight:600;padding:5px 0}div.c{direction:ltr}.c button{direction:rtl}
+b.c{font-weight:700;color:#c0362c}b.h{color:#c4620a}b.m{color:#9a7900}b.l{color:#2f7d58}
+@media(prefers-color-scheme:dark){b.c{color:#ff8d82}b.h{color:#ffac5e}b.m{color:#e3c44a}b.l{color:#75cda1}}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}.map div{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}.map span{color:var(--mut);font-size:.85rem;text-align:right}
+.n{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;margin:16px 0}</style></head><body><main><h1>تأمين شبكة شركة Nilora</h1>
+<p>هتشتغلي كأنك مسؤولة تقييم أمن لشركة تجارة صغيرة. الشركة وهمية، بس السيرفرات والثغرات والأدوات حقيقية. في الشبكة 12 ثغرة: هتكتشفيهم، وتثبتيهم، وتقفليهم، وتختبري تاني، وتكتبي تقرير.</p>
+<div class="n"><p><b>قاعدة الشغلانة:</b> الأوامر دي على المعمل بس. فحص أي شبكة من غير إذن مكتوب من صاحبها ممكن يبقى جريمة، حتى لو نيتك كويسة.</p></div>
+<h2>1. التجهيز</h2>
+<p><b>على جهازك:</b> نزلي <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop</a> وشغليه. على ويندوز محتاج 8 جيجا رام، وويندوز 10 (22H2) أو 11 (23H2) أو أحدث، والـ virtualization مفعلة من الـ BIOS. وهو مجاني للاستخدام الشخصي والتعليم.</p>
+<p><b>لو جهازك ضعيف:</b> ارفعي الفولدر على GitHub وافتحيه في Codespaces، وهيشتغل من المتصفح. الحساب المجاني فيه <a href="https://docs.github.com/en/billing/concepts/product-billing/github-codespaces">120 ساعة معالج في الشهر</a>. الطريقة دي لسه ماتجربتش مع المعمل ده.</p>
+<h2>2. تشغيل المعمل</h2>
+<p>فكي الضغط، وافتحي Terminal جوه فولدر <code dir="ltr">nilora-lab</code>. أول مرة بتاخد وقت عشان بتنزل الملفات.</p>
+<div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose up -d --build</code></pre></div>
+<p>ادخلي على جهاز الفحص. كل أوامر الفحص الجاية بتتكتب من جواه:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose exec assessor bash</code></pre></div>
+<p>أي نتيجة بتتحفظ بـ <code dir="ltr">tee</code> هتلاقيها في فولدر <code dir="ltr">evidence</code> على جهازك. دي أدلتك في التقرير.</p>
+<h2>3. الاستكشاف</h2>
+<p>مين موجود على الشبكة؟</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -sn 10.10.10.0/24 | tee 01-hosts.txt</code></pre></div>
+<p>وكل سيرفر فاتح إيه؟</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -sV -p- -T4 10.10.10.10,20,30,40,50,60 | tee 02-services.txt</code></pre></div>
+<p>قبل ما تكملي، اكتبي في ورقة: إيه أكتر 3 خدمات قلقوكي وليه؟ السؤال ده بيتسأل في الإنترفيو.</p>
+<h2>4. الثغرات</h2>
+<p>اعملي جزء «اختبري» للكل الأول، وخدي صور للشاشة، عشان يبقى عندك صورة كاملة لحالة «قبل». بعدها ابدأي الإصلاح. تحت «الخطورة وسببها» هتلاقي حروف زي <code dir="ltr">AV:N/AC:L</code>. دي طريقة حساب الدرجة، وتقدري تجربيها بنفسك على <a href="https://www.first.org/cvss/calculator/3-1">حاسبة CVSS</a>.</p>
+<p>في الآخر سجلي النتيجة قبل الإصلاح. المتوقع <code dir="ltr">Open: 12</code>:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>check | tee check-before.txt</code></pre></div>
+<div class="n"><p><b>بعد أي إصلاح:</b> الملفات بتتعدل من جهازك بأي محرر، زي VS Code. اخرجي من جهاز الفحص بـ <code dir="ltr">exit</code>، وطبقي التعديل، وادخلي تاني:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose up -d --force-recreate
+docker compose exec assessor bash</code></pre></div><p>لو سيرفر وقف، اعرفي السبب بـ <code dir="ltr">docker compose logs web</code> وغيري الاسم حسب السيرفر.</p></div>
+<section class="f" id="N-01"><h3><span dir="ltr">N-01</span> قاعدة البيانات بتفتح من غير كلمة سر</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>psql -w -h 10.10.10.30 -U postgres -d nilora -c &#x27;select * from customers&#x27; | tee N-01-before.txt</code></pre></div><p><b>دوري على:</b> بيانات العملاء ظهرت من غير ما حد يطلب كلمة سر.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="c">حرجة</b>، التقييم <code dir="ltr">9.8  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. أي حد على الشبكة يقدر يقرا بيانات العملاء ويعدلها ويمسحها.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>في <code dir="ltr">config/db/pg_hba.conf</code> خلي السطر الأخير كده:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>host    all       all   10.10.0.0/16   scram-sha-256</code></pre></div><p>وفي <code dir="ltr">config/passwords.env</code> غيري <code dir="ltr">POSTGRES_PASSWORD</code> لكلمة سر قوية. استخدمي حروف وأرقام وشرطة بس، من غير علامة <code dir="ltr">$</code>.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>نفس الأمر لازم يرفض برسالة <code dir="ltr">no password supplied</code>. وبعدها اتأكدي إن الدخول بكلمة السر لسه شغال:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>psql -h 10.10.10.30 -U postgres -d nilora -c &#x27;select count(*) from customers&#x27;</code></pre></div></section><section class="f" id="N-02"><h3><span dir="ltr">N-02</span> Redis من غير حماية</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>redis-cli -h 10.10.10.40 info server | head -5 | tee N-02-before.txt</code></pre></div><p><b>دوري على:</b> السيرفر رد بمعلوماته من غير ما يطلب كلمة سر.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="c">حرجة</b>، التقييم <code dir="ltr">9.8  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. أي حد يقدر يقرا جلسات مستخدمي الموقع أو يمسحها أو يغير إعدادات الخدمة.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>في <code dir="ltr">config/cache/redis.conf</code> غيري <code dir="ltr">protected-mode</code> وضيفي كلمة سر:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>protected-mode yes
+requirepass اكتبي-كلمة-سر-قوية-بالانجليزي</code></pre></div></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>الأمر لازم يرد بـ <code dir="ltr">NOAUTH Authentication required</code>. والأمر ده يسألك على كلمة السر ويرد بـ <code dir="ltr">PONG</code>:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>redis-cli -h 10.10.10.40 --askpass ping</code></pre></div></section><section class="f" id="N-04"><h3><span dir="ltr">N-04</span> FTP مفتوح للكل وفيه ملاحظات فريق الـ IT</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>curl -s ftp://10.10.10.50/it/ | tee N-04-before.txt
+curl -s ftp://10.10.10.50/it/IT-notes.txt | tee -a N-04-before.txt</code></pre></div><p><b>دوري على:</b> ملف نزل من غير حساب. اقريه كويس، لأنك هتحتاجيه في اللي بعده.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="h">عالية</b>، التقييم <code dir="ltr">7.5  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code>. ملفات داخلية متاحة لأي حد، وواحد منها فيه كلمة سر الأدمن.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>الخدمة دي مالهاش لازمة، لأن SSH بينقل الملفات بأمان. في <code dir="ltr">compose.yaml</code> عند <code dir="ltr">admin</code> غيري القيمة:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>environment: { ROLE: admin, FTP_ENABLED: &quot;no&quot; }</code></pre></div><p>وامسحي <code dir="ltr">config/admin/ftp/IT-notes.txt</code>، بس سيبي الفولدر نفسه.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>الأمر مش هيرجع حاجة، والبورت 21 لازم يبقى <code dir="ltr">closed</code>:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -p21 10.10.10.50</code></pre></div></section><section class="f" id="N-03"><h3><span dir="ltr">N-03</span> دخول root بكلمة سر متسربة</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>ssh root@10.10.10.50 &#x27;whoami; hostname&#x27; | tee N-03-before.txt</code></pre></div><p><b>دوري على:</b> اكتبي <code dir="ltr">yes</code> لو سألك، وبعدها كلمة السر اللي لقيتيها في N-04. لو رد بـ <code dir="ltr">root</code> يبقى الثغرة مؤكدة.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="c">حرجة</b>، التقييم <code dir="ltr">9.8  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code>. غلطتين صغيرين مع بعض وصلوا لتحكم كامل في السيرفر. دي أقوى قصة تحكيها في الإنترفيو.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>اعملي مفتاح دخول من جوه جهاز الفحص:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519
+cp ~/.ssh/id_ed25519.pub /config/admin/authorized_keys</code></pre></div><p>وخلي محتوى <code dir="ltr">config/admin/sshd_config</code> كده (ده بيقفل N-11 كمان):</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>Port 22
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+AllowUsers itadmin
+UsePAM no
+MaxAuthTries 3
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com</code></pre></div><p>وغيري <code dir="ltr">ROOT_PASSWORD</code> في <code dir="ltr">config/passwords.env</code>.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>دخول root لازم يترفض بـ <code dir="ltr">Permission denied</code>، والدخول بالمفتاح يشتغل:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>ssh itadmin@10.10.10.50 whoami</code></pre></div></section><section class="f" id="N-05"><h3><span dir="ltr">N-05</span> مرتبات الموظفين مفتوحة للضيوف</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>smbclient -N -L //10.10.10.20 | tee N-05-before.txt
+smbclient -N //10.10.10.20/payroll -c &#x27;get salaries.csv -&#x27; | tee -a N-05-before.txt</code></pre></div><p><b>دوري على:</b> اسم الفولدر <code dir="ltr">payroll</code> ومحتوى ملف المرتبات.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="h">عالية</b>، التقييم <code dir="ltr">7.5  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code>. أي موظف أو زائر على الشبكة يقدر يشوف مرتبات الكل.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>في <code dir="ltr">config/files/smb.conf</code> غيري السطر ده تحت <code dir="ltr">[global]</code>:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>map to guest = Never</code></pre></div><p>وتحت <code dir="ltr">[payroll]</code> شيلي <code dir="ltr">guest ok = yes</code> وحطي:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>guest ok = no
+valid users = accountant</code></pre></div><p>وغيري <code dir="ltr">SMB_PASSWORD</code> في <code dir="ltr">config/passwords.env</code>.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>دخول الضيف لازم يرد بـ <code dir="ltr">NT_STATUS_ACCESS_DENIED</code>، والمحاسب لسه يقدر يدخل بكلمة السر:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>smbclient //10.10.10.20/payroll -U accountant -c ls</code></pre></div></section><section class="f" id="N-06"><h3><span dir="ltr">N-06</span> نسخة احتياطية فيها كلمة سر على الموقع</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>curl -sk https://10.10.10.10/backup/ | tee N-06-before.txt
+curl -sk https://10.10.10.10/backup/site-backup.env | tee -a N-06-before.txt</code></pre></div><p><b>دوري على:</b> صفحة بتعرض ملفات الفولدر، وملف جواه <code dir="ltr">DB_PASSWORD</code>.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="h">عالية</b>، التقييم <code dir="ltr">7.5  AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code>. بيانات دخول قاعدة البيانات منشورة لأي حد يفتح الموقع.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>امسحي فولدر <code dir="ltr">config/web/html/backup</code> كله. وهتقفلي عرض الملفات مع N-10 في ملف واحد.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>الأمرين لازم يردوا بـ <code dir="ltr">404 Not Found</code>.</p></section><section class="f" id="N-08"><h3><span dir="ltr">N-08</span> بروتوكول SMBv1 قديم ومن غير توقيع إجباري</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -p445 --script smb-protocols,smb2-security-mode 10.10.10.20 | tee N-08-before.txt</code></pre></div><p><b>دوري على:</b> <code dir="ltr">SMBv1</code> و <code dir="ltr">signing enabled but not required</code>.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="m">متوسطة</b>، التقييم <code dir="ltr">5.9  AV:A/AC:H/PR:N/UI:N/S:U/C:L/I:H/A:N</code>. حد واقف في نص الشبكة ممكن يعدل في الملفات وهي بتتنقل.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>في <code dir="ltr">config/files/smb.conf</code> غيري السطرين دول:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>server min protocol = SMB3
+server signing = mandatory</code></pre></div></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>لازم يظهر <code dir="ltr">3:1:1</code> بس، و <code dir="ltr">enabled and required</code>.</p></section><section class="f" id="N-09"><h3><span dir="ltr">N-09</span> SNMP بيرد على الكلمة الافتراضية public</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -sU -p161 10.10.10.60 | tee N-09-before.txt
+snmpwalk -v2c -c public 10.10.10.60 1.3.6.1.2.1.1 | tee -a N-09-before.txt</code></pre></div><p><b>دوري على:</b> اسم السيرفر ونظامه ومكانه.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="m">متوسطة</b>، التقييم <code dir="ltr">5.3  AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code>. معلومات بتساعد أي مهاجم يخطط، وبتتنقل من غير تشفير.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>في <code dir="ltr">config/monitor/snmpd.conf</code> شيلي سطر <code dir="ltr">rocommunity public</code> وحطي مستخدم SNMPv3. غيري كلمتين السر، وكل واحدة 8 حروف على الأقل:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>createUser nilora-monitor SHA-256 &quot;auth-password-here&quot; AES &quot;priv-password-here&quot;
+rouser nilora-monitor priv</code></pre></div></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>الأمر القديم لازم يرد بـ <code dir="ltr">Timeout</code>، والجديد يشتغل:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>snmpget -v3 -l authPriv -u nilora-monitor -a SHA-256 -A auth-password-here -x AES -X priv-password-here 10.10.10.60 1.3.6.1.2.1.1.5.0</code></pre></div></section><section class="f" id="N-10"><h3><span dir="ltr">N-10</span> تشفير قديم وشهادة منتهية على الموقع</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -p443 --script ssl-enum-ciphers,ssl-cert 10.10.10.10 | tee N-10-before.txt</code></pre></div><p><b>دوري على:</b> <code dir="ltr">TLSv1.0</code> و <code dir="ltr">TLSv1.1</code>، وتاريخ <code dir="ltr">Not valid after</code> اللي فات.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="m">متوسطة</b>، التقييم <code dir="ltr">5.9  AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</code>. التشفير الضعيف ممكن يتكسر، والشهادة المنتهية بتعوّد الناس تتجاهل تحذير المتصفح.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>اعملي شهادة جديدة من جوه جهاز الفحص:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>openssl req -x509 -newkey rsa:2048 -nodes -days 365 -subj &quot;/CN=web.nilora.lab&quot; -addext &quot;subjectAltName=DNS:web.nilora.lab&quot; -keyout /config/web/certs/server.key -out /config/web/certs/server.crt</code></pre></div><p>وخلي محتوى <code dir="ltr">config/web/nginx.conf</code> كده (ده بيقفل N-12 وعرض الملفات في N-06):</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>events {}
+http {
+    include       mime.types;
+    server_tokens off;
+
+    server {
+        listen 80;
+        server_name web.nilora.lab;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name web.nilora.lab;
+
+        ssl_certificate     certs/server.crt;
+        ssl_certificate_key certs/server.key;
+        ssl_protocols       TLSv1.2 TLSv1.3;
+        ssl_ciphers         ECDHE+AESGCM:ECDHE+CHACHA20;
+
+        add_header Strict-Transport-Security &quot;max-age=31536000&quot; always;
+        add_header X-Content-Type-Options    &quot;nosniff&quot; always;
+        add_header X-Frame-Options           &quot;DENY&quot; always;
+        add_header Content-Security-Policy   &quot;default-src &#x27;self&#x27;&quot; always;
+
+        root /usr/share/nginx/html;
+
+        location / {
+            autoindex off;
+        }
+    }
+}</code></pre></div></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>لازم يظهر <code dir="ltr">TLSv1.2</code> و <code dir="ltr">TLSv1.3</code> بس، وتاريخ الشهادة جديد.</p></section><section class="f" id="N-11"><h3><span dir="ltr">N-11</span> SSH بيقبل خوارزميات قديمة</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>ssh-audit 10.10.10.50 | tee N-11-before.txt</code></pre></div><p><b>دوري على:</b> السطور اللي فيها <code dir="ltr">[fail]</code> زي <code dir="ltr">diffie-hellman-group1-sha1</code> و <code dir="ltr">3des-cbc</code> و <code dir="ltr">hmac-md5</code>.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="l">منخفضة</b>، التقييم <code dir="ltr">3.7  AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N</code>. استغلالها صعب، بس مفيش سبب تفضل موجودة.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>السطور <code dir="ltr">KexAlgorithms</code> و <code dir="ltr">Ciphers</code> و <code dir="ltr">MACs</code> في إصلاح N-03 بتقفلها.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>الأسماء القديمة اللي فوق لازم تختفي من قوايم <code dir="ltr">(kex)</code> و <code dir="ltr">(enc)</code> و <code dir="ltr">(mac)</code>.</p></section><section class="f" id="N-12"><h3><span dir="ltr">N-12</span> الموقع شغال من غير تشفير وبيكشف إصداره</h3>
+<h4>اختبري</h4><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>curl -sI http://10.10.10.10/ | tee N-12-before.txt</code></pre></div><p><b>دوري على:</b> <code dir="ltr">200 OK</code> على HTTP، ورقم الإصدار جنب <code dir="ltr">Server</code>.</p>
+<details><summary>الخطورة وسببها</summary><p><b class="m">متوسطة</b>، التقييم <code dir="ltr">4.8  AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N</code>. الصفحات ممكن تتقري أو تتعدل في السكة، ورقم الإصدار بيسهل البحث عن ثغراته.</p></details>
+<details><summary>طريقة الإصلاح (جربي تفكري فيها الأول)</summary><p>ملف <code dir="ltr">nginx.conf</code> الجديد في N-10 بيقفلها.</p></details><h4>أعيدي الاختبار بعد الإصلاح</h4><p>لازم يرد بـ <code dir="ltr">301</code> ويحولك على HTTPS. وده يوريكي الـ headers الجديدة:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>curl -skI https://10.10.10.10/</code></pre></div></section>
+<h2>5. تأكيد الإصلاح</h2>
+<p>أعيدي الاختبارات واحفظيها بأسماء فيها <code dir="ltr">after</code>. بعدها:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>check | tee check-after.txt</code></pre></div>
+<p>المتوقع <code dir="ltr">Open: 1, Fixed: 11</code>. الباقية هي N-07. بنختبر قبل التقسيم عشان نثبت إن كل سيرفر بقى آمن في نفسه، مش مستخبي بس.</p>
+<h2>6. تقسيم الشبكة</h2><section class="f" id="N-07"><h3><span dir="ltr">N-07</span> الشبكة كلها مفتوحة على بعضها</h3>
+<p>لاحظتي إن جهاز موظف عادي وصل لقاعدة البيانات ولسيرفر الأدمن؟ دي ثغرة في تصميم الشبكة نفسها، وخطورتها <b class="h">عالية</b>. مالهاش رقم CVSS، لأنها مش عيب في برنامج واحد. دليلها هو ملف <code dir="ltr">01-hosts.txt</code>.</p>
+<p>هتقسمي الشبكة لتلات مناطق: المكتب، والسيرفرات، والإدارة. الموقع هو الوحيد اللي بيوصل بين المكتب والسيرفرات.</p>
+<div class="map"><div><b>المكتب</b><span dir="ltr">10.10.10.0/24</span>assessor, files, web</div><div><b>السيرفرات</b><span dir="ltr">10.10.20.0/24</span>web, db, cache</div><div><b>الإدارة</b><span dir="ltr">10.10.30.0/24</span>admin, monitor</div></div>
+<details><summary>التعديلات في compose.yaml</summary>
+<p>في كل خدمة من دول بدلي سطر الـ network اللي تحت <code dir="ltr">networks:</code> بالجديد:</p>
+<div class="c"><button type="button">نسخ</button><pre dir="ltr"><code># web
+      office:  { ipv4_address: 10.10.10.10, aliases: [web.nilora.lab] }
+      servers: { ipv4_address: 10.10.20.10 }
+# db
+      servers: { ipv4_address: 10.10.20.30, aliases: [db.nilora.lab] }
+# cache
+      servers: { ipv4_address: 10.10.20.40, aliases: [cache.nilora.lab] }
+# admin
+      mgmt: { ipv4_address: 10.10.30.50, aliases: [admin.nilora.lab] }
+# monitor
+      mgmt: { ipv4_address: 10.10.30.60, aliases: [monitor.nilora.lab] }</code></pre></div>
+<p>وفي آخر الملف، تحت شبكة <code dir="ltr">office</code>، ضيفي الشبكتين:</p>
+<div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>  servers:
+    internal: true
+    ipam: { config: [ { subnet: 10.10.20.0/24 } ] }
+  mgmt:
+    internal: true
+    ipam: { config: [ { subnet: 10.10.30.0/24 } ] }</code></pre></div>
+<p>المسافات في أول السطر مهمة. لو حصل خطأ، قارني بملف <code dir="ltr">solution/compose.yaml</code>.</p></details>
+<h4>أعيدي الاختبار</h4>
+<div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose up -d --force-recreate
+docker compose exec assessor bash</code></pre></div>
+<div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>nmap -sn 10.10.10.0/24 | tee 03-hosts-after.txt
+check | tee check-final.txt</code></pre></div>
+<p>من المكتب هتشوفي <code dir="ltr">web</code> و <code dir="ltr">files</code> بس، ومعاهم جهازك وعنوان الشبكة <code dir="ltr">10.10.10.1</code>. النتيجة المتوقعة: <code dir="ltr">Open: 0, Fixed: 6, Blocked: 6</code>. كلمة <code dir="ltr">BLOCKED</code> معناها إن السيرفر مابقاش يتوصله من المكتب أصلاً.</p>
+<p>اخرجي بـ <code dir="ltr">exit</code> واتأكدي إن الموقع لسه بيوصل لقاعدة البيانات:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose exec web nc -zv 10.10.20.30 5432</code></pre></div>
+</section>
+<h2>7. التقرير</h2>
+<p>افتحي <code dir="ltr">report/report-template.docx</code> واملي مكان الأقواس من ملفات <code dir="ltr">evidence</code>. القالب بالإنجليزي لأن ده الشائع في الشغلانة. <code dir="ltr">sample-report.docx</code> موجود عشان تشوفي الشكل، بس اكتبي بكلامك ومن نتايجك. ابدأي بالثغرات، وسيبي الـ Executive summary للآخر.</p>
+<p>وبعدين احفظيه PDF.</p>
+<h2>8. قبل ما تنشري</h2>
+<p>جاوبي على الأسئلة دي بصوت عالي من غير ما تبصي:</p>
+<ul><li>إزاي N-04 وصلتك لـ N-03؟</li><li>ليه اختبرتي تاني قبل ما تقسمي الشبكة؟</li><li>لو عندك وقت تصلحي تلاتة بس النهارده، هتختاري إيه وليه؟</li><li>إيه اللي لسه مش مثالي بعد الإصلاح؟</li></ul>
+<p>لو عرفتي تجاوبي، يبقى المشروع بتاعك بجد. وعلى GitHub املي جدول النتايج في <code dir="ltr">README.md</code>.</p>
+<p>لما تخلصي، امسحي المعمل من جهازك. ملفاتك في الفولدر بتفضل موجودة:</p><div class="c"><button type="button">نسخ</button><pre dir="ltr"><code>docker compose down -v</code></pre></div></main><script>document.querySelectorAll('.c button').forEach(b=>b.onclick=()=>{const t=b.parentNode.querySelector('code').textContent;const ok=()=>{b.textContent='اتنسخ';setTimeout(()=>b.textContent='نسخ',1500)};
+const old=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok()};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old()})</script></body></html>
