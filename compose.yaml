@@ -1,12 +1,12 @@
-# Nilora Trading (fictional company) - deliberately weak training network.
+# Alia Lab (fictional company) - deliberately weak training network.
 # No ports are published and the network is "internal", so nothing here is
 # reachable from other machines and the containers have no internet access.
-name: nilora
+name: alia
 
 services:
   assessor:                       # your workstation: every scan runs from here
     build: images/assessor
-    image: nilora-assessor
+    image: alia-assessor
     hostname: assessor
     init: true
     volumes:
@@ -24,30 +24,30 @@ services:
       - ./config/web/html:/usr/share/nginx/html:ro
       - ./config/web/certs:/etc/nginx/certs:ro
     networks:
-      office: { ipv4_address: 10.10.10.10, aliases: [web.nilora.lab] }
+      office: { ipv4_address: 10.10.10.10, aliases: [web.alia.lab] }
 
   files:                          # file server (Samba)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: files
     environment: { ROLE: files }
     env_file: config/passwords.env
     volumes: [ "./config/files:/config:ro" ]
     networks:
-      office: { ipv4_address: 10.10.10.20, aliases: [files.nilora.lab] }
+      office: { ipv4_address: 10.10.10.20, aliases: [files.alia.lab] }
 
   db:                             # customer database (PostgreSQL)
     image: postgres:16-alpine
     hostname: db
     command: postgres -c hba_file=/config/pg_hba.conf
     env_file: config/passwords.env
-    environment: { POSTGRES_DB: nilora }
+    environment: { POSTGRES_DB: alia }
     tmpfs: /var/lib/postgresql/data
     volumes:
       - ./config/db:/config:ro
       - ./config/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
-      office: { ipv4_address: 10.10.10.30, aliases: [db.nilora.lab] }
+      office: { ipv4_address: 10.10.10.30, aliases: [db.alia.lab] }
 
   cache:                          # website session store (Redis)
     image: redis:7-alpine
@@ -55,26 +55,26 @@ services:
     command: redis-server /config/redis.conf
     volumes: [ "./config/cache:/config:ro" ]
     networks:
-      office: { ipv4_address: 10.10.10.40, aliases: [cache.nilora.lab] }
+      office: { ipv4_address: 10.10.10.40, aliases: [cache.alia.lab] }
 
   admin:                          # IT admin server (SSH + FTP)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: admin
     environment: { ROLE: admin, FTP_ENABLED: "yes" }
     env_file: config/passwords.env
     volumes: [ "./config/admin:/config:ro", "admin-hostkeys:/hostkeys" ]
     networks:
-      office: { ipv4_address: 10.10.10.50, aliases: [admin.nilora.lab] }
+      office: { ipv4_address: 10.10.10.50, aliases: [admin.alia.lab] }
 
   monitor:                        # monitoring agent (SNMP)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: monitor
     environment: { ROLE: monitor }
     volumes: [ "./config/monitor:/config:ro" ]
     networks:
-      office: { ipv4_address: 10.10.10.60, aliases: [monitor.nilora.lab] }
+      office: { ipv4_address: 10.10.10.60, aliases: [monitor.alia.lab] }
 
 networks:
   office:

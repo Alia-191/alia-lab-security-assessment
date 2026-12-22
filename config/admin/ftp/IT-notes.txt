@@ -1,5 +1,5 @@
 FAKE data for a training lab
 ----------------------------
-Admin server: admin.nilora.lab
-Login: root / Nilora2024
+Admin server: admin.alia.lab
+Login: root / Alia2024
 TODO: change this password one day

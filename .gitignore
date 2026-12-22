@@ -1,1 +1,9 @@
+# Secrets and machine-specific files that must never be published
+before-fixes-*/
 config/admin/authorized_keys
+**/id_ed25519
+**/id_ed25519.pub
+*.log
+
+# Keep the deliberately-weak lab passwords and the intentional expired cert:
+# they are part of the exercise, not real secrets.

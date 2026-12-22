@@ -1,14 +1,14 @@
-# Nilora Trading (fictional company) - reference solution, segmented network.
+# Alia Lab (fictional company) - reference solution, segmented network.
 # Run it from the main folder:
 #   docker compose --project-directory . -f solution/compose.yaml up -d
 # No ports are published and the network is "internal", so nothing here is
 # reachable from other machines and the containers have no internet access.
-name: nilora
+name: alia
 
 services:
   assessor:                       # your workstation: every scan runs from here
     build: images/assessor
-    image: nilora-assessor
+    image: alia-assessor
     hostname: assessor
     init: true
     volumes:
@@ -26,31 +26,31 @@ services:
       - ./solution/config/web/html:/usr/share/nginx/html:ro
       - ./solution/config/web/certs:/etc/nginx/certs:ro
     networks:
-      office:  { ipv4_address: 10.10.10.10, aliases: [web.nilora.lab] }
+      office:  { ipv4_address: 10.10.10.10, aliases: [web.alia.lab] }
       servers: { ipv4_address: 10.10.20.10 }
 
   files:                          # file server (Samba)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: files
     environment: { ROLE: files }
     env_file: solution/config/passwords.env
     volumes: [ "./solution/config/files:/config:ro" ]
     networks:
-      office: { ipv4_address: 10.10.10.20, aliases: [files.nilora.lab] }
+      office: { ipv4_address: 10.10.10.20, aliases: [files.alia.lab] }
 
   db:                             # customer database (PostgreSQL)
     image: postgres:16-alpine
     hostname: db
     command: postgres -c hba_file=/config/pg_hba.conf
     env_file: solution/config/passwords.env
-    environment: { POSTGRES_DB: nilora }
+    environment: { POSTGRES_DB: alia }
     tmpfs: /var/lib/postgresql/data
     volumes:
       - ./solution/config/db:/config:ro
       - ./solution/config/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     networks:
-      servers: { ipv4_address: 10.10.20.30, aliases: [db.nilora.lab] }
+      servers: { ipv4_address: 10.10.20.30, aliases: [db.alia.lab] }
 
   cache:                          # website session store (Redis)
     image: redis:7-alpine
@@ -58,26 +58,26 @@ services:
     command: redis-server /config/redis.conf
     volumes: [ "./solution/config/cache:/config:ro" ]
     networks:
-      servers: { ipv4_address: 10.10.20.40, aliases: [cache.nilora.lab] }
+      servers: { ipv4_address: 10.10.20.40, aliases: [cache.alia.lab] }
 
   admin:                          # IT admin server (SSH + FTP)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: admin
     environment: { ROLE: admin, FTP_ENABLED: "no" }
     env_file: solution/config/passwords.env
     volumes: [ "./solution/config/admin:/config:ro", "admin-hostkeys:/hostkeys" ]
     networks:
-      mgmt: { ipv4_address: 10.10.30.50, aliases: [admin.nilora.lab] }
+      mgmt: { ipv4_address: 10.10.30.50, aliases: [admin.alia.lab] }
 
   monitor:                        # monitoring agent (SNMP)
     build: images/server
-    image: nilora-server
+    image: alia-server
     hostname: monitor
     environment: { ROLE: monitor }
     volumes: [ "./solution/config/monitor:/config:ro" ]
     networks:
-      mgmt: { ipv4_address: 10.10.30.60, aliases: [monitor.nilora.lab] }
+      mgmt: { ipv4_address: 10.10.30.60, aliases: [monitor.alia.lab] }
 
 networks:
   office:

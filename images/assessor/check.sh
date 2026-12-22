@@ -1,5 +1,5 @@
 #!/bin/bash
-# Progress check for the Nilora lab: tells you which findings are still open.
+# Progress check for the Alia Lab lab: tells you which findings are still open.
 # It is not an assessment. Find and prove each weakness by hand first.
 #   OPEN     the weakness is still there
 #   FIXED    the service answers and the weakness is gone
@@ -17,12 +17,12 @@ verdict() { local id=$1 t=$2; shift 2; if "$@" >/dev/null 2>&1; then say "$id" O
 need() { up "$1" "$2" || { say "$3" BLOCKED "$4"; return 1; }; }
 
 n01() { local t="Database accepts connections without a password"
-  need $DB 5432 N-01 "$t" && verdict N-01 "$t" timeout 8 psql -w -h $DB -U postgres -d nilora -c 'select 1'; }
+  need $DB 5432 N-01 "$t" && verdict N-01 "$t" timeout 8 psql -w -h $DB -U postgres -d alia -c 'select 1'; }
 n02() { local t="Redis has no authentication"
   need $CACHE 6379 N-02 "$t" || return
   redis() { timeout 8 redis-cli -h $CACHE ping | grep -q PONG; }; verdict N-02 "$t" redis; }
 n03() { local t="Root can log in over SSH with the leaked password"
-  need $ADMIN 22 N-03 "$t" && verdict N-03 "$t" timeout 10 sshpass -p Nilora2024 ssh \
+  need $ADMIN 22 N-03 "$t" && verdict N-03 "$t" timeout 10 sshpass -p Alia2024 ssh \
     -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PubkeyAuthentication=no root@$ADMIN true; }
 n04() { local t="Anonymous FTP exposes IT notes"
   if up $ADMIN 21; then verdict N-04 "$t" curl -s -m 8 ftp://$ADMIN/it/
