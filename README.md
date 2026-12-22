@@ -25,6 +25,24 @@ on its own), and once after (to prove the servers are isolated as well).
 
 Full report: see `report/` (findings, evidence and fixes).
 
+## Screenshots
+
+**1. Discovery.** A scan from the office computer finds every server on the flat
+network.
+
+![Nmap scan listing 8 hosts on the lab network](docs/screenshots/01-network-discovery.png)
+
+**2. Before the fixes (N-01).** The database returns its customer table without
+asking for a password. The records are sample data.
+
+![Customer table read from the database without a password](docs/screenshots/02-N01-before.png)
+
+**3. After the fixes.** The final check from the same office computer finds
+nothing open: 6 weaknesses are fixed, and the services behind the other 6 can no
+longer be reached from there. This run used a newly created certificate.
+
+![Final check result: 0 open, 6 fixed, 6 blocked, of 12](docs/screenshots/03-final-check.png)
+
 ## The network
 
 | Server  | Address     | Service              |
